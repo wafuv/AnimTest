@@ -1,59 +1,147 @@
-# Anim Test - Android приложение которое мгновенно вылетает
+# Anim Test
 
-Это простое Android приложение, которое мгновенно вылетает при запуске.
+![Android](https://img.shields.io/badge/Android-7.0%2B-green.svg)
+![Gradle](https://img.shields.io/badge/Gradle-9.1.0-blue.svg)
+![License](https://img.shields.io/badge/License-MIT-yellow.svg)
 
-## Как собрать и запустить
+A simple Android application designed for testing crash behavior and error handling. This app crashes immediately upon launch for demonstration purposes.
 
-Для сборки и запуска этого приложения вам понадобятся:
+## Features
 
-1. Android SDK (установлен на E:\AndroidSDK)
-2. Java Development Kit (JDK) 21 (установлен на C:\Program Files\Java\jdk-21)
-3. Gradle 9.1.0
+- ⚡ Instant crash on launch
+- 🎨 Custom icon
+- 📱 Android 7.0+ support
+- 🛠️ Easy to build and modify
+- 🧪 Perfect for crash testing frameworks
 
-### Переменные окружения
+## Requirements
 
-Установите следующие переменные окружения перед сборкой:
+- Android SDK 35
+- Java Development Kit (JDK) 21
+- Gradle 9.1.0
+- Android Studio or command line tools
 
-```bash
-set ANDROID_HOME=E:\AndroidSDK
-set ANDROID_SDK_ROOT=E:\AndroidSDK
-set JAVA_HOME=C:\Program Files\Java\jdk-21
-```
+## Installation
 
-### Сборка через Gradle
-
-Перейдите в директорию проекта и выполните:
-
-```bash
-cd E:\Tipo zagruzki\piton\animtest\CrashApp
-gradlew.bat assembleDebug
-```
-
-Готовый APK файл будет находиться в:
-`E:\Tipo zagruzki\piton\animtest\CrashApp\app\build\outputs\apk\debug\app-debug.apk`
-
-### Установка на устройство
+### Clone the repository
 
 ```bash
-gradlew.bat installDebug
+git clone https://github.com/sadd11/AnimTest.git
+cd AnimTest
 ```
 
-Или вручную через ADB:
+### Build the APK
 
 ```bash
-adb install app-debug.apk
+./gradlew assembleDebug
 ```
 
-## Как это работает
+The APK file will be generated at:
+```
+app/build/outputs/apk/debug/app-debug.apk
+```
 
-Приложение использует простое деление на ноль в методе `onCreate` главной активности:
+### Install on device
+
+#### Using ADB:
+
+```bash
+adb install app/build/outputs/apk/debug/app-debug.apk
+```
+
+#### Using Gradle:
+
+```bash
+./gradlew installDebug
+```
+
+## How It Works
+
+The application crashes immediately during the Activity initialization phase. The crash is triggered in the constructor of the MainActivity:
 
 ```java
-int crash = 1 / 0;
+public class MainActivity extends Activity {
+    public MainActivity() {
+        // Instant crash when the Activity is created
+        throw new RuntimeException("INSTANT CRASH");
+    }
+    
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+    }
+}
 ```
 
-Это вызывает `ArithmeticException` и приложение мгновенно вылетает.
+This approach ensures the crash happens at the earliest possible stage in the Activity lifecycle, making it ideal for testing crash reporting systems and error handling mechanisms.
 
-## Примечание
+## Project Structure
 
-Все файлы проекта находятся на диске E:\ как и было запрошено. Android SDK также установлен на диск E:\AndroidSDK.
+```
+AnimTest/
+├── app/
+│   ├── src/
+│   │   └── main/
+│   │       ├── java/com/example/crashapp/
+│   │       │   └── MainActivity.java
+│   │       ├── res/
+│   │       │   ├── mipmap-*/           # App icons
+│   │       │   └── values/             # Resources
+│   │       └── AndroidManifest.xml
+│   └── build.gradle
+├── gradle/
+│   └── wrapper/
+├── build.gradle
+├── settings.gradle
+└── README.md
+```
+
+## Usage
+
+1. Install the APK on your Android device
+2. Tap the app icon
+3. The app will crash immediately
+4. Check your crash reporting system or logcat for the crash details
+
+## Building for Release
+
+To build a release version:
+
+```bash
+./gradlew assembleRelease
+```
+
+The release APK will be at:
+```
+app/build/outputs/apk/release/app-release.apk
+```
+
+## Testing
+
+This app is designed for testing purposes:
+- Crash reporting integration
+- Error handling validation
+- Performance monitoring setup
+- User experience during crashes
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+This project is licensed under the MIT License - see the LICENSE file for details.
+
+## Disclaimer
+
+This application is designed for educational and testing purposes only. It should not be used in production environments or distributed to end users.
+
+## Author
+
+**sadd11** - GitHub: [@sadd11](https://github.com/sadd11)
+
+## Acknowledgments
+
+- Android SDK documentation
+- Gradle build system
+- Android development community
