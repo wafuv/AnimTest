@@ -166,3 +166,4 @@ This project is licensed under the MIT License - see the LICENSE file for detail
 - Android SDK documentation
 - Gradle build system
 - Android development community
+.
